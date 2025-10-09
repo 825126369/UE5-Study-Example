@@ -18,51 +18,28 @@ void AMyActor::BeginPlay()
 	UE_LOG(LogTemp, Log, TEXT("Hello UE5!  BeginPlay"));
 
 	// 查找所有 AMyEnemy 类型的 Actor
-	//TArray<AActor*> FoundActors;
-	//UGameplayStatics::GetAllActorsOfClass(GetWorld(), AMyEnemy::StaticClass(), FoundActors);
-
-	//for (AActor* Actor : FoundActors)
-	//{
-	//	UE_LOG(LogTemp, Log, TEXT("Found enemy: %s"), *Actor->GetName());
-	//}
-
-	UE_LOG(LogTemp, Log, TEXT("Hello UE5!  11111111111"));
-	UWorld* World = GetWorld();
-	if (!World) return;
-	
-	// 遍历当前PersistentLevel里的所有 Actor
-	//for (TActorIterator<AActor> It(World); It; ++It)
-	//{
-	//	AActor* Actor = *It;
-	//	if (Actor && Actor->GetName().Contains(TEXT("Cube")))
-	//	{
-	//		UE_LOG(LogTemp, Log, TEXT("找到 Cube：%s"), *Actor->GetName());
-	//		// 这里可以把它存到数组、缓存指针、设置属性等
-	//	}
-	//}
-
-	TArray<AActor*> ActorsToFind;
-	if (true)
+	TArray<AActor*> FoundActors;
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AStaticMeshActor::StaticClass(), FoundActors);
+	for (AActor* Actor : FoundActors)
 	{
-		UGameplayStatics::GetAllActorsWithTag(World, FName("Cube"), ActorsToFind);
+		UE_LOG(LogTemp, Log, TEXT("Found enemy: %s %s"), *Actor->GetName(), *Actor->GetActorLabel());
 	}
 
-	for (AActor* mActor : ActorsToFind)
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
 	{
-		
-	}
+		AActor* Actor = *It;
+		if(Actor != NULL && Actor->GetActorLabel().Equals(TEXT("Cube")))
+		{
+			UE_LOG(LogTemp, Log, TEXT("Found Cube 000: %s"), *Actor->GetActorLabel());
+			MTargetActor = Actor;
+		}
 
-	//TArray<AActor*> ActorsToFind;
-	////获取所有具有"FindActorTag"的FireEffect类的Actor
-	//UGameplayStatics::GetAllActorsOfClassWithTag(GetWorld(), AFireEffect::StaticClass(), FName("FindActorTag"), ActorsToFind);
-	//for (AActor* FireEffectActor : ActorsToFind)
-	//{
-	//	AFireEffect* FireEffectCast = Cast<AFireEffect>(FireEffectActor);
-	//	if (FireEffectCast)
-	//	{
-	//		FireEffectCast->GetParticleFireComponent()->Deactivate();			 FireEffectCast->GetFireAudioComponent()->Deactivate();
-	//	}
-	//}
+		if (Actor != NULL && Actor->GetActorLabel() == TEXT("Cube"))
+		{
+			UE_LOG(LogTemp, Log, TEXT("Found Cube 111: %s"), *Actor->GetActorLabel());
+			MTargetActor = Actor;
+		}
+	}
 
 	UE_LOG(LogTemp, Log, TEXT("Hello UE5!  22222222222"));
 }
@@ -72,5 +49,19 @@ void AMyActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	UE_LOG(LogTemp, Log, TEXT("Hello UE5!  Tick"));
+
+	MoveTime = 2.0f;
+	Elapsed += DeltaTime;
+	if (Elapsed > MoveTime)
+	{
+		Elapsed = 0.0f;
+	}
+
+	FVector StartLocation(0, 0, 0);
+	FVector TargetLocation(300,0, 0);
+
+	float Alpha = FMath::Clamp(Elapsed / MoveTime, 0.0f, 1.0f);
+	FVector NewLoc = FMath::Lerp(StartLocation, TargetLocation, Alpha);
+	MTargetActor->SetActorLocation(NewLoc);
 }
 

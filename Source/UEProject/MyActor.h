@@ -3,6 +3,9 @@
 #pragma once
 
 #include "Kismet/GameplayStatics.h"
+#include "Engine/StaticMeshActor.h" 
+#include "EngineUtils.h"
+
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "MyActor.generated.h"
@@ -24,4 +27,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	AActor* MTargetActor;
+	float Elapsed;
+	float MoveTime;
 };
