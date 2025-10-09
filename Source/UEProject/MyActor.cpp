@@ -17,6 +17,24 @@ void AMyActor::BeginPlay()
 	Super::BeginPlay();
 	UE_LOG(LogTemp, Log, TEXT("Hello UE5!  BeginPlay"));
 
+	//指定照相机
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	if (PC != NULL)
+	{
+		for (TActorIterator<ACameraActor> It(GetWorld()); It; ++It)
+		{
+			ACameraActor* Actor = *It;
+			if (Actor->GetActorLabel() == "CameraActor")
+			{
+				PC->SetViewTarget(Actor);
+			}
+		}
+	}
+	else
+	{
+		UE_LOG(LogTemp, Log, TEXT("PC IS NULL"));
+	}
+	
 	// 查找所有 AMyEnemy 类型的 Actor
 	TArray<AActor*> FoundActors;
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AStaticMeshActor::StaticClass(), FoundActors);

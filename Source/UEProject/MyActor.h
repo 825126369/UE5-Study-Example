@@ -5,6 +5,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Engine/StaticMeshActor.h" 
 #include "EngineUtils.h"
+#include "Camera/CameraActor.h"
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
