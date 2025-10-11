@@ -74,8 +74,8 @@ void AMyActor::Tick(float DeltaTime)
 		Elapsed = 0.0f;
 	}
 
-	FVector StartLocation(0, 0, 0);
-	FVector TargetLocation(300,0, 0);
+	FVector StartLocation(0, -300, 0);
+	FVector TargetLocation(0, 300, 0);
 
 	float Alpha = FMath::Clamp(Elapsed / MoveTime, 0.0f, 1.0f);
 	FVector NewLoc = FMath::Lerp(StartLocation, TargetLocation, Alpha);
