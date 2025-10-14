@@ -10,3 +10,5 @@ UE5 适合 小白 从零开始学习 游戏教程
 Actor->GetName() 返回是一个类似GUID的字符串
 Actor->GetActorLabel() 返回是类似 Unity3D 中 gameObject.name(但貌似打包出来会有问题，待处理)
 ACameraActor->SetViewTarget(Actor) //设置一个固定照相机，非常有必要。
+
+Visual Studio Integration Tool 不能安装到引擎，只能安装到项目，否则一直编译不通过，3个小时浪费了。
